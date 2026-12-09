@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анна — Кандидат на позицию личного ассистента</title>
+    <meta name="description" content="Персональный сайт-презентация Анны. Организационная поддержка, координация задач и интерес к технологиям.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FAF9F6;
+            --card-bg: #FFFFFF;
+            --text-color: #2C2C2C;
+            --text-light: #5A5A5A;
+            --accent-color: #55745C;
+            --accent-hover: #445E4A;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 40px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            color: var(--text-color);
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: var(--border-radius);
+            object-fit: cover;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* About */
+        .about-text {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Experience */
+        .experience-item {
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: var(--border-radius);
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .experience-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .experience-header h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .experience-date {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            background: rgba(85, 116, 92, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .experience-role {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+
+        .experience-desc {
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .experience-results {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            font-weight: 500;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 16px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .skill-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--accent-color);
+        }
+
+        .skill-card ul {
+            list-style: none;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .skill-card li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .skill-card li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .project-preview {
+            height: 200px;
+            background-color: #E8E4DF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .project-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .project-disclaimer {
+            font-size: 0.8rem;
+            color: #777;
+            font-style: italic;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #F5F5F5;
+            border-radius: 6px;
+            border-left: 3px solid #CCC;
+        }
+
+        /* Approach */
+        .approach-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .approach-item {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .approach-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+
+        .approach-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Contacts */
+        .contacts {
+            text-align: center;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 60px 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            margin-bottom: 80px;
+        }
+
+        .contacts h2 {
+            margin-bottom: 32px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            border-bottom-color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+            
+            .hero-text {
+                order: 1;
+            }
+            
+            .hero-image {
+                order: 2; /* Фото аккуратно под заголовком на телефоне */
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Первый экран -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Анна</h1>
+                    <p class="subtitle">Кандидат на позицию личного ассистента.<br>Организационная поддержка, координация задач и интерес к технологиям.</p>
+                    <a href="#experience" class="btn">Посмотреть опыт</a>
+                </div>
+                <div class="hero-image fade-in">
+                    <!-- ВАЖНО: Замените 'anna-photo.jpg' на имя вашего файла с фотографией -->
+                    <img src="assets/anna-photo.jpg" alt="Фотография Анны">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Обо мне -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">Обо мне</h2>
+            <p class="about-text fade-in">
+                Мне 22 года, я живу в Москве. В 2026 году я окончила ГИТР по направлению «Журналистика», где научилась работать с информацией, структурировать данные и внимательно относиться к деталям. Мой профессиональный путь включает управление операционными процессами, клиентский сервис и координацию команд. Сейчас я работаю менеджером пункта выдачи заказов, где оптимизирую процессы и обеспечиваю бесперебойную работу точки. Я активно осваиваю цифровые инструменты и ищу возможность применить свои организационные навыки для развития в роли личного ассистента.
+            </p>
+        </div>
+    </section>
+
+    <!-- Опыт работы -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title fade-in">Опыт работы</h2>
+            
+            <div class="experience-item fade-in">
+                <div class="experience-header">
+                    <h3>Lamoda</h3>
+                    <span class="experience-date">Июль 2026 — настоящее время</span>
+                </div>
+                <div class="experience-role">Менеджер пункта выдачи заказов</div>
+                <p class="experience-desc">Администрирование работы точки, внутренняя CMS, касса, документооборот, консультации клиентов, вопросы оплаты и возвратов.</p>
+                <div class="experience-results">Результаты: оптимизация обработки возвратов на 15%; отсутствие кассовых разрывов и ошибок в отчётности за период работы.</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="experience-header">
+                    <h3>Raycom</h3>
+                    <span class="experience-date">Март — Июнь 2026</span>
+                </div>
+                <div class="experience-role">Стажёр отдела маркетинга</div>
+                <p class="experience-desc">Презентации деятельности заказчиков, коммуникация с потенциальными клиентами, обратная связь и отчётность.</p>
+                <div class="experience-results">Результаты: более 20 презентаций; шаблон отчётности сократил время заполнения руководителем на 20%.</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="experience-header">
+                    <h3>ООО «Точка притяжения»</h3>
+                    <span class="experience-date">Июнь — Август 2023</span>
+                </div>
+                <div class="experience-role">Специалист по работе с молодёжью</div>
+                <p class="experience-desc">Координация мероприятий, взаимодействие с подрядчиками и участниками, контроль тайминга и логистики.</p>
+                <div class="experience-results">Результаты: 3 мероприятия с общим охватом более 500 участников; 95% положительных оценок по анкетам обратной связи.</div>
+            </div>
+
+            <div class="experience-item fade-in">
+                <div class="experience-header">
+                    <h3>«Вкусно — и точка»</h3>
+                    <span class="experience-date">Апрель 2021 — Март 2026</span>
+                </div>
+                <div class="experience-role">Менеджер смены</div>
+                <p class="experience-desc">Руководство сменой до 15 человек, распределение задач, контроль стандартов сервиса, решение операционных вопросов, обучение и адаптация сотрудников.</p>
+                <div class="experience-results">Результаты: обучение более 25 сотрудников; статус «Лучшая смена месяца» более 8 раз.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Что умею -->
+    <section id="skills" style="background-color: #F2F0EB;">
+        <div class="container">
+            <h2 class="section-title fade-in">Что умею</h2>
+            <div class="skills-grid">
+                <div class="skill-card fade-in">
+                    <h4>Организация и координация</h4>
+                    <ul>
+                        <li>Управление процессами и людьми</li>
+                        <li>Расстановка приоритетов (матрица Эйзенхауэра)</li>
+                        <li>Контроль тайминга и логистики</li>
+                    </ul>
+                </div>
+                <div class="skill-card fade-in">
+                    <h4>Коммуникация</h4>
+                    <ul>
+                        <li>Клиентский сервис</li>
+                        <li>Решение нестандартных ситуаций</li>
+                        <li>Взаимодействие с подрядчиками</li>
+                    </ul>
+                </div>
+                <div class="skill-card fade-in">
+                    <h4>Документы и отчётность</h4>
+                    <ul>
+                        <li>Работа с документами и таблицами</li>
+                        <li>Внутренние CMS и кассовая отчётность</li>
+                        <li>Внимательность к деталям и договорённостям</li>
+                    </ul>
+                </div>
+                <div class="skill-card fade-in">
+                    <h4>Цифровые инструменты</h4>
+                    <ul>
+                        <li>MS Office, Google Docs/Sheets/Slides</li>
+                        <li>Canva, Tilda (создание сайтов и лендингов)</li>
+                        <li>SaleBot (базовое создание Telegram-ботов)</li>
+                        <li>Нейросети для рабочих задач и визуала</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title fade-in">Проекты</h2>
+            <div class="projects-grid">
+                
+                <!-- Карточка 1 -->
+                <div class="project-card fade-in">
+                    <div class="project-preview">
+                        <!-- Можно добавить скриншот бота, пока заглушка -->
+                        <span>Telegram-бот<br>(интерфейс SaleBot)</span>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Практический кейс</span>
+                        <h3>Telegram-бот на SaleBot</h3>
+                        <p>Самостоятельное создание Telegram-бота с использованием платформы SaleBot в рамках обучения. Изучение логики построения диалогов и основ автоматизации.</p>
+                        <a href="https://docs.google.com/document/d/1338nggG6rZ_lao6bj6ZYx67cfypAjvDdz5iemVT0gjw/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Посмотреть кейс</a>
+                    </div>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="project-card fade-in">
+                    <div class="project-preview">
+                        <!-- Если извлечете картинку из PDF, замените src на "assets/utro-preview.jpg" -->
+                        <img src="assets/utro-preview.jpg" alt="Рекламная карточка кофейни Утро" onerror="this.style.display='none'; this.parentElement.innerText='Превью из PDF (стр. 6)\n(Добавьте utro-preview.jpg в папку assets)'">
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">Учебный демонстрационный кейс</span>
+                        <h3>Контент и продвижение кофейни «Утро»</h3>
+                        <div class="project-disclaimer">
+                            Вымышленная компания. Кампания не запускалась, метрики не измерялись, гипотезы не являются подтверждённым исследованием.
+                        </div>
+                        <p>Разработаны: бриф и гипотезы позиционирования, контент-план на 3 публикации, сценарий Reels (20 сек), идея акции «Знакомство с „Утром“» и рекламный макет в Canva (1080×1350 px). Инструменты: ChatGPT, Canva.</p>
+                        <a href="assets/utro-content-case.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Посмотреть кейс (PDF)</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Подход к работе -->
+    <section id="approach" style="background-color: #F2F0EB;">
+        <div class="container">
+            <h2 class="section-title fade-in">Подход к работе</h2>
+            <div class="approach-list">
+                <div class="approach-item fade-in">
+                    <h4>Ответственность</h4>
+                    <p>Оперативность в решении задач и внимательность к каждой договорённости.</p>
+                </div>
+                <div class="approach-item fade-in">
+                    <h4>Системность</h4>
+                    <p>Расстановка приоритетов с помощью матрицы Эйзенхауэра для фокуса на важном.</p>
+                </div>
+                <div class="approach-item fade-in">
+                    <h4>Постепенный рост</h4>
+                    <p>Готовность сначала внимательно разобраться в процессах, а затем постепенно брать на себя больше самостоятельности.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container">
+            <div class="contacts fade-in">
+                <h2>Связаться со мной</h2>
+                <div class="contact-links">
+                    <!-- ЗАПОЛНИТЕ ЭТИ ДАННЫЕ САМОСТОЯТЕЛЬНО -->
+                    <a href="https://t.me/nusiabobkova" target="_blank" rel="noopener noreferrer" class="contact-link">Telegram: @nusiabobkova</a>
+                    <a href="mailto:annaybobkova@yandex.ru" class="contact-link">Email: annaybobkova@yandex.ru</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Анна. Сайт-презентация.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Лёгкая анимация появления при прокрутке
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Анимация проигрывается один раз
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
